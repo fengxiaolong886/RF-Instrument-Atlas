@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E5071C · 射频仪器图谱</title>
+<style>/* INLINE_CSS */</style>
+</head>
+<body>
+<header><div><span class="brand" data-text>射频仪器图谱</span><h1>E5071C</h1></div><div class="identity"><strong data-text>Keysight ENA 矢量网络分析仪</strong><span data-text>4K5 · 四端口 · 300 kHz–20 GHz</span></div><div class="header-actions"><button type="button" id="sim-open" aria-pressed="false" data-text>模拟操作</button><button type="button" id="guide-open" aria-haspopup="dialog" data-text>功能说明</button><div class="languages" role="group" aria-label="界面语言" data-label><button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></div></header>
+<main>
+<aside data-label aria-label="部件目录"><h2 data-text>部件目录</h2><div id="layers"></div></aside>
+<div class="workspace">
+<section id="viewport" data-label aria-label="仪器三维模型">
+<div class="view-tools"><button id="reset" data-text>透视</button><button id="top" data-text>顶视</button><button id="front-view" data-text>前面板特写</button><button id="rear-view" data-text>后面板特写</button><button id="roof">隐藏外罩</button></div>
+<div class="scene-note" data-text>维修图重建 · 内部尺寸与走线近似</div>
+</section>
+<section id="simulator" hidden aria-label="E5071C simulated display">
+  <div class="sim-toolbar">
+    <strong data-text>模拟测量</strong>
+    <button type="button" id="sim-close" data-text>返回结构图谱</button>
+  </div>
+  <div class="sim-lcd">
+    <div class="sim-body">
+      <div class="sim-display">
+        <div id="sim-status" class="sim-status" aria-live="polite"></div>
+        <form id="sim-entry" hidden onsubmit="return false">
+          <label for="sim-value"></label><input id="sim-value" inputmode="decimal" autocomplete="off"><span></span>
+          <button type="button">Enter</button>
+        </form>
+        <canvas id="sim-plot" width="670" height="450" aria-label="Simulated measurement trace"></canvas>
+        <div id="sim-marker"></div>
+        <div id="sim-readout"></div>
+      </div>
+      <div id="sim-menu">
+        <h3 id="sim-menu-title"></h3>
+        <div id="sim-options"></div>
+      </div>
+    </div>
+    <div id="sim-message" aria-live="polite"></div>
+  </div>
+  <div class="sim-access">
+    <div id="sim-keys" aria-label="Front panel shortcut keys"></div>
+    <details id="sim-training">
+      <summary data-text>练习设备与原厂帮助</summary>
+      <label><span data-text>模拟被测件</span> <select id="sim-dut"><option>Band-pass filter</option><option>Thru</option><option>Cable (Open)</option><option>Open</option><option>Short</option><option>Load</option></select></label>
+      <button type="button" id="sim-example" data-text>载入原厂带通练习设置</button>
+      <a id="sim-reference" target="_blank" rel="noopener" data-text>当前菜单的原厂帮助</a>
+    </details>
+    <details id="sim-ecal">
+      <summary data-text>N4691B 电子校准件接线</summary>
+      <p data-text>连接 USB 和两个不同的射频测试口，然后按 Cal → ECal → 2-Port ECal。</p>
+      <div id="sim-ecal-connections"></div>
+    </details>
+    <details>
+      <summary data-text>模拟触发输入</summary>
+      <button type="button" id="sim-external" data-text>发送下降沿</button>
+      <button type="button" id="sim-external-positive" data-text>发送上升沿</button>
+      <button type="button" id="sim-bus">Bus trigger</button>
+    </details>
+  </div>
+</section>
+<section class="controls" data-label aria-label="爆炸控制">
+<div class="presets"><button data-text data-value="0">整机</button><button data-text data-value="50">总成分离</button><button data-text data-value="100">部件展开</button></div>
+<label for="amount"><span data-text>展开程度</span> <output id="level">50%</output></label>
+<input type="range" min="0" max="100" value="50" id="amount">
+</section>
+</div>
+<aside class="detail" data-label aria-label="部件详情"><h2 data-text>部件详情</h2><div id="detail-copy" aria-live="polite"></div><button id="isolate">单独查看</button></aside>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="guide-heading">
+    <h2 id="guide-title" data-text>功能说明</h2>
+    <button type="button" id="guide-close" data-text autofocus>关闭</button>
+  </div>
+  <div id="guide-content" class="guide-content"></div>
+</dialog>
+<script>/* INLINE_JS */</script>
+</body>
+</html>
+
+
+
+
+

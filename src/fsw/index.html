@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FSW13 · 射频仪器图谱</title><style>/* INLINE_CSS */</style></head>
+<body>
+<header class="mast"><div><div class="brand">RF INSTRUMENT ATLAS</div><h1>R&S FSW13</h1></div><div class="identity"><strong data-en="Signal and spectrum analyzer">信号与频谱分析仪</strong><span>2 Hz – 13.6 GHz</span></div><div class="language" role="group" aria-label="Language"><button data-lang="zh-CN">中文</button><button data-lang="en">EN</button></div></header>
+<main>
+<nav id="tabs" aria-label="Views">
+<button data-view="front" data-en="Front panel">前面板</button><button data-view="rear" data-en="Rear panel">后面板</button><button data-view="model" data-en="Exploded assembly">爆炸图</button><button data-view="sim" data-en="Practice controls">模拟操作</button><button data-view="guide" data-en="Function guide">功能说明</button>
+</nav>
+<section id="inspection" class="atlas">
+<div class="hardware-shell"><div class="hardware-tools">
+<button type="button" id="panel-fit" data-en="Straight on">正视</button><button type="button" id="panel-angle" data-en="Angled view">斜视</button><button type="button" id="panel-detail" data-en="Magnify selection">放大选中部件</button></div>
+<div id="panel-model" role="region" aria-label="3D panel"></div>
+<div class="panel-caption" data-en="Select a physical part for details. Drag to orbit and scroll to zoom.">点击实体部件查看说明。拖动旋转，滚轮缩放。</div></div>
+<aside class="card inspect"><div class="eyebrow" data-en="HARDWARE REFERENCE">设备面板</div><h2 id="part-title"></h2><p id="part-description"></p><a id="part-source" target="_blank" rel="noopener" data-en="Open manual page">打开手册对应页</a><div id="part-list"></div></aside>
+</section>
+<section id="model" hidden class="atlas">
+<div><div id="three" aria-label="Exploded assembly"></div><div class="model-control"><button data-blow="0" data-en="Assembled">整机</button><button data-blow=".5" data-en="Separated">总成分离</button><button data-blow="1" data-en="Expanded">模块展开</button><input id="explode" type="range" min="0" max="1" step=".01" value=".65" aria-label="Explode"></div></div>
+<aside class="card"><div class="eyebrow" data-en="FUNCTIONAL ASSEMBLY">内部功能结构</div><p data-en="Module placement and board geometry are schematic.">模块放置和板卡几何为原理示意。</p><div id="module-list"></div><h3 id="module-title"></h3><p id="module-detail"></p><p id="module-evidence"></p><p id="module-flow" class="flow"></p></aside>
+</section>
+<section id="sim" hidden>
+<div class="bench">
+<div class="instrument"><div class="bezel"><div class="bezel-head"><strong>FSW13</strong><span data-en="Spectrum training console">频谱分析练习台</span></div><div id="lcd">
+<div id="channels"></div><div id="readout" aria-live="polite"></div>
+<div class="live"><div class="plot-wrap"><canvas id="plot" width="750" height="420" aria-label="Measurement plot"></canvas><div id="results"></div></div><div id="softkeys"></div></div>
+<form id="entry" hidden><label for="value" id="entry-name"></label><input type="text" id="value" inputmode="decimal" autocomplete="off"><span id="entry-unit"></span><button type="submit">Enter</button></form>
+<div id="notice" aria-live="polite"></div></div><div id="system"></div></div>
+<div class="hard"><div id="hardkeys"></div><div class="keypad"><div id="numbers"></div><div><button id="knob" title="Scroll to turn / 滚轮旋转" aria-label="Rotary knob"></button><div id="navigation"></div></div></div></div></div>
+<div class="lab"><div><label for="signal" data-en="Virtual RF input">虚拟 RF 输入</label> <select id="signal"><option value="none" data-en="Disconnected">已断开</option><option value="cw">CW · 1 GHz</option><option value="two" data-en="Two tones · 900 kHz apart">双音 · 间隔 900 kHz</option><option value="pulse" data-en="Pulsed CW · 1 GHz">脉冲 CW · 1 GHz</option><option value="nr" data-en="5 MHz demo channel · 6.8 GHz">5 MHz 演示信道 · 6.8 GHz</option><option value="noise" data-en="Noise only">仅噪声</option></select></div><div class="lab-actions"><button id="tutorial" data-en="Load two-tone exercise">载入双音练习</button><button id="pulse" data-en="External trigger">外部触发</button><button id="export" data-en="Export trace CSV">导出迹线 CSV</button></div></div></div>
+</section>
+<section id="guide" hidden class="card guide"><h2 data-en="Functions and practice paths">功能与练习路径</h2><div id="guide-list"></div></section>
+</main><script>/* INLINE_JS */</script></body></html>

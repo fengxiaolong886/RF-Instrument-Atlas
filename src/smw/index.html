@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMW200A · 射频仪器图谱</title><style>/* INLINE_CSS */</style></head>
+<body>
+<header class="mast"><div><div class="brand">RF INSTRUMENT ATLAS</div><h1>R&S SMW200A</h1></div><div class="identity"><strong data-en="Vector signal generator">矢量信号发生器</strong><span>A / B · 100 kHz – 6 GHz</span></div><div class="language" role="group" aria-label="Language"><button data-lang="zh-CN">中文</button><button data-lang="en">EN</button></div></header>
+<main>
+<nav id="tabs" aria-label="Views">
+<button data-view="front" data-en="Front panel">前面板</button><button data-view="rear" data-en="Rear panel">后面板</button><button data-view="firmware" data-en="Firmware reference">固件资料</button><button data-view="model" data-en="Exploded assembly">爆炸图</button><button data-view="sim" data-en="Practice controls">模拟操作</button><button data-view="guide" data-en="Function guide">功能说明</button>
+</nav>
+<section id="inspection" class="atlas">
+<div class="hardware-shell"><div class="hardware-tools">
+<button type="button" id="panel-fit" data-en="Straight on">正视</button><button type="button" id="panel-angle" data-en="Angled view">斜视</button><button type="button" id="panel-detail" data-en="Magnify selection">放大选中部件</button></div>
+<div id="panel-model" role="region" aria-label="3D panel"></div>
+<div class="panel-caption" data-en="Select a physical part for details. Drag to orbit and scroll to zoom.">点击实体部件查看说明。拖动旋转，滚轮缩放。</div></div>
+<aside class="card inspect"><div class="eyebrow" data-en="HARDWARE REFERENCE">设备面板</div><h2 id="part-title"></h2><p id="part-description"></p><a id="part-source" target="_blank" rel="noopener" data-en="Open manual page">打开手册对应页</a><div id="part-action"></div><div id="part-list" class="list"></div></aside>
+</section>
+<section id="firmware" hidden class="card guide"><h2 data-en="Firmware reference">固件资料</h2><div id="firmware-content"></div></section>
+<section id="model" hidden class="atlas">
+<div><div id="three" aria-label="Exploded assembly"></div><div class="model-control"><button data-blow="0" data-en="Assembled">整机</button><button data-blow=".5" data-en="Separated">总成分离</button><button data-blow="1" data-en="Expanded">模块展开</button><input id="explode" type="range" min="0" max="1" step=".01" value=".65" aria-label="Explode"></div></div>
+<aside class="card"><div class="eyebrow" data-en="FUNCTIONAL ASSEMBLY">内部功能结构</div><p data-en="Assembly placement, geometry and wiring are schematic.">安装位置、板卡外形和走线为功能示意。</p><div id="module-list" class="list"></div><h3 id="module-title"></h3><p id="module-detail"></p><p id="module-evidence"></p><p class="flow">CODER A/B → I/Q Stream Mapper → I/Q MOD A/B → RF A/B</p></aside>
+</section>
+<section id="sim" hidden>
+<div class="instrument smw-instrument">
+<div class="utility" id="utility"></div>
+<div id="console" class="bezel">
+<div class="bezel-head"><strong>SMW200A</strong><span data-en="Signal generation trainer">信号发生训练台</span></div>
+<div id="generator">
+<div id="path-status"></div>
+<form id="entry" hidden><label id="entry-name" for="value"></label><input id="value" type="text" inputmode="decimal" autocomplete="off"><span id="entry-unit"></span><button type="submit">Enter</button></form>
+<div id="diagram"></div>
+<div id="operations" hidden><div class="operation-title"><h2 id="panel-name"></h2><button id="close-panel" type="button" data-en="Close">关闭</button></div><div id="panel"></div></div>
+<div id="screen-tools"></div>
+<div id="notice" aria-live="polite"></div>
+</div>
+</div>
+<div class="hard"><div id="smw-hardkeys"></div><div class="keypad"><div id="numbers"></div><div><button id="knob" title="Scroll to turn / 滚轮旋转" aria-label="Rotary knob"></button><div id="navigation"></div></div></div></div>
+</div>
+<div class="lab">
+<div class="lab-actions"><button id="photo-state" data-en="Load photographed settings">载入实拍设置</button><button id="trigger1" data-en="Pulse USER 3">向 USER 3 送脉冲</button><button id="trigger2" data-en="Pulse USER 4">向 USER 4 送脉冲</button></div>
+<span data-en="Offline training signals">离线训练信号</span>
+</div>
+<section class="card signal-preview" aria-label="Virtual output preview">
+<div class="preview-title"><div><div class="eyebrow" data-en="VIRTUAL OUTPUT">虚拟输出</div><h2 id="out-title"></h2></div><label><span data-en="Observation point">观察点</span> <select id="output-select"></select></label></div>
+<canvas id="output-chart" width="860" height="270" aria-label="Virtual signal plot"></canvas><div id="out-status" aria-live="polite"></div>
+</section>
+</section>
+<section id="guide" hidden class="card guide"><h2 data-en="Functions and practice paths">功能与练习路径</h2><div id="guide-list"></div></section>
+</main><script>/* INLINE_JS */</script></body></html>

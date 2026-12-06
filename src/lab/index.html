@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMW200A + FSW13 双机练习</title>
+<style>
+:root{color-scheme:dark;--ink:#e6eeeb;--muted:#aec1c7;--line:#39515c;--green:#a9e6ce;font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#141a20;color:var(--ink)}
+main{max-width:1840px;margin:auto;padding:clamp(.75rem,2vw,2rem)}h1{font-size:clamp(1.4rem,3vw,2.5rem);margin:.1rem 0;line-height:1.16}
+header{display:flex;justify-content:space-between;align-items:start;gap:1rem}header strong{font-size:.76rem;letter-spacing:.12em;color:var(--green)}
+button,a.jump{font:inherit;color:var(--ink);background:#263840;border:1px solid #526771;border-radius:5px;padding:.45rem .68rem;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a.jump:hover{border-color:var(--green);color:var(--green);background:#2d4942}
+:focus-visible{outline:2px solid #e9dba0;outline-offset:2px}
+.languages,.actions{display:flex;flex-wrap:wrap;gap:.4rem}.languages{flex-wrap:nowrap}
+.bar{background:#1e2a34;border:1px solid var(--line);border-radius:8px;margin:1rem 0;padding:.8rem;display:grid;gap:.55rem}
+.wire{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.wire strong{font-family:Consolas,monospace;color:var(--green)}
+.wire output{color:var(--muted)}.hint{margin:0;color:var(--muted)}
+.devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+section{background:#1b2530;border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}
+section h2{margin:0;padding:.45rem .8rem;font-size:.9rem;color:var(--ink);border-bottom:1px solid var(--line);background:#23323d}
+iframe{border:0;display:block;width:100%;height:min(82vh,1030px);min-height:590px}
+@media(max-width:1150px){.devices{grid-template-columns:1fr}iframe{height:680px}}
+@media(max-width:560px){header strong{font-size:.65rem}.languages button{padding:.3rem .42rem}iframe{height:700px}}
+.site-child header{display:none}.site-child .bar{margin-top:0}</style></head>
+<body><main>
+<header><div><strong>RF INSTRUMENT ATLAS</strong><h1 data-en="Signal generator × spectrum analyzer">信号源与频谱仪联动</h1></div><div class="languages" aria-label="Language"><button data-lang="zh-CN">中文</button><button data-lang="en">EN</button></div></header>
+<div class="bar">
+<div class="wire"><strong>SMW200A RF A → FSW13 RF INPUT</strong><output id="status" aria-live="polite"></output></div>
+<div class="actions"><button id="connect"></button><button id="cw" data-en="Load CW exercise">载入连续波练习</button><button id="tune" data-en="Tune FSW13 to signal">让 FSW13 定位信号</button><a class="jump" href="#generator-card" data-en="To generator">到信号源</a><a class="jump" href="#analyzer-card" data-en="To analyzer">到频谱仪</a></div>
+<p class="hint" data-en="Change RF A frequency or level, then run AUTO SET when the carrier moves outside the current span. Enable baseband and I/Q Mod A to see the approximate occupied spectrum.">改变 RF A 的频率或电平。如果载波移出当前跨度，按频谱仪 AUTO SET。启用基带和 I/Q Mod A 可观察近似的调制频谱。</p>
+<p class="hint" data-en="Training model for CW and custom digital IQ. The RF cable transfers signal settings; the analyzer draws an approximate spectrum.">联动练习支持连续波和自定义数字调制。虚拟电缆传递信号参数，频谱采用教学近似。</p>
+</div>
+<div class="devices">
+<section id="generator-card"><h2>SMW200A · RF A</h2><iframe id="generator" title="SMW200A" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>
+<section id="analyzer-card"><h2>FSW13 · RF INPUT</h2><iframe id="analyzer" title="FSW13" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>
+</div>
+</main><script type="application/json" id="device-payload">/* DEVICES */</script><script>/* INLINE_JS */</script></body></html>
+

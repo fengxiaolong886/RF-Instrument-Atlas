@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>射频仪器图谱</title><style>/* INLINE_CSS */</style></head>
+<body>
+<header class="mast"><div class="topline">
+<a href="#catalog" class="logo"><span aria-hidden="true" class="mark">∿</span><span data-en="RF Instrument Atlas">射频仪器图谱</span></a>
+<nav class="nav" aria-label="Site navigation"><a id="catalog-nav" href="#catalog" data-en="Equipment">设备目录</a><a id="architecture-nav" href="#architecture" data-en="System architecture">系统架构</a><a id="verification-nav" href="#verification" data-en="Verification tasks">验证场景</a><a id="workshop-nav" href="#catalog/workshops" data-en="Workshops">联动练习</a></nav>
+<div class="languages" aria-label="Language"><button type="button" data-lang="zh-CN">中文</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+<main>
+<section id="catalog" class="catalog"><div class="intro"><h1 data-en="Equipment">设备目录</h1><p data-en="Explore 3D panels, internal assemblies and operating workflows.">在三维面板上查按键与接口，拆看内部结构，再用模拟器练习。</p></div>
+<div class="filter-row"><div id="categories" class="filters" aria-label="Instrument type"></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索型号、品牌或设备类型" aria-label="搜索设备"></label></div>
+<div id="result" role="status" class="result"></div>
+<div id="devices" class="cards"></div>
+</section>
+<section id="workshops" class="workshops">
+<h2 data-en="Linked workshops">联动练习</h2>
+<div id="workshop-list"></div>
+</section>
+<section id="architecture" class="architecture" hidden>
+<div class="intro">
+<h1 id="architecture-title" tabindex="-1" data-en="System architecture">系统架构</h1>
+<p data-en="Follow the signal from input to result or output. Select a stage to see what it does, where it appears in the model, and how to operate it.">沿着信号从输入看到读数或输出。点选功能块，查看它的作用、在模型中的对应部件，以及仪器上的操作入口。</p>
+</div>
+<div id="architecture-content"></div>
+</section>
+<section id="verification" hidden></section>
+<section id="workspace" hidden>
+<div class="workspace-heading">
+<div><a id="back" href="#catalog" data-en="← Equipment">← 设备目录</a><h1 id="active-title" tabindex="-1"></h1></div>
+<label class="switch"><span data-en="Switch workspace">切换设备或练习</span><select id="switch" aria-label="Switch equipment or workshop"></select></label>
+</div>
+<div id="pages"></div>
+</section>
+</main>
+<script type="application/json" id="atlas-payload">/* SITE_CONTENT */</script><script>/* INLINE_JS */</script>
+</body></html>
