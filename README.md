@@ -1,5 +1,7 @@
 # 射频仪器图谱
 
+[在线体验](https://fengxiaolong886.github.io/RF-Instrument-Atlas/)
+
 打开 [统一站点](dist/index.html)，离线浏览 E5071C、FSW13、SMW200A 和双机联动练习。[系统架构](dist/index.html#architecture) 从主信号链出发，连接功能说明、模型部件和模拟器。当前站点由 `npm run build` 生成。
 
 [验证场景](dist/index.html#verification) 提供杂散判定、VNA 校准排障和双机联动三类任务。学员自行搭接、测量、取证和提交结论。
